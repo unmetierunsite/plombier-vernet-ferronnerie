@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vernet Ferronnerie — Plombier à Capdenac-Gare. Dépannage, installation, rénovation. Intervention rapide, devis gratuit." />
+  <title>Vernet Ferronnerie — Plombier à Capdenac-Gare</title>
+
+  <!--
+    ============================================================
+    TEMPLATE ONE-PAGE PLOMBIER
+    Variables à remplacer automatiquement depuis Google Maps :
+      Vernet Ferronnerie   Nom de l'entreprise
+      05 65 43 47 96           Numéro affiché (ex: 01 23 45 67 89)
+      +33565434796      Numéro format tel: (ex: +33123456789)
+      contact@vernet-ferronnerie.fr           Adresse email
+      13 Bd Paul Ramadier         Rue et numéro
+      12700     Code postal
+      Capdenac-Gare            Ville principale
+      8h — 18h    ex: "08h00 – 18h00" ou "Fermé"
+      8h — 18h
+      8h — 18h
+      8h — 18h
+      8h — 18h
+      9h — 12h
+      Fermé (urgences)
+      Intervention à Capdenac-Gare et dans un rayon de 30 km (communes limitrophes et agglomération).   Liste de villes séparées par virgules
+                          (ex: "Neuilly, Levallois, Courbevoie")
+      https://maps.google.com/maps?q=13+Bd+Paul+Ramadier%2C+12700+Capdenac-Gare&t=&z=13&ie=UTF8&iwloc=&output=embed   URL d'embed Google Maps de l'adresse
+
+    NOTE SUR LES IMAGES
+      Les images sont chargées depuis Unsplash (URL directes).
+      Elles sont choisies pour illustrer l'univers plomberie/dépannage.
+      Tu peux les remplacer par tes propres photos en modifiant
+      les attributs src des balises <img>.
+    ============================================================
+  -->
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts : Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ink: {
+              900: '#0B1220',
+              700: '#1E293B',
+              500: '#475569',
+              400: '#64748B',
+            },
+            brand: {
+              50:  '#EEF4FB',
+              100: '#DCE8F5',
+              500: '#1F5FA8',
+              600: '#164C8B',
+              700: '#0F3D72',
+              900: '#0A2A50',
+            },
+            paper: '#FAFAF7',
+          },
+          boxShadow: {
+            card: '0 1px 2px rgba(15,23,42,0.04), 0 12px 30px -12px rgba(15,23,42,0.12)',
+            ring: '0 0 0 1px rgba(15,23,42,0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Hero subtle grid background */
+    .hero-grid {
+      background-image:
+        linear-gradient(rgba(15,23,42,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15,23,42,0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    /* Radial glow behind hero visual */
+    .brand-glow {
+      background: radial-gradient(60% 60% at 50% 40%,
+        rgba(31,95,168,0.18) 0%,
+        rgba(31,95,168,0.06) 45%,
+        rgba(31,95,168,0.00) 75%);
+    }
+
+    /* Section label (eyebrow) */
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #164C8B;
+      font-weight: 500;
+    }
+
+    /* Button tactile feedback */
+    .btn-primary:active { transform: translateY(1px); }
+    .btn-ghost:active   { transform: translateY(1px); }
+
+    /* Staggered reveal on load */
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      animation: riseIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .reveal-1 { animation-delay: 0.05s; }
+    .reveal-2 { animation-delay: 0.15s; }
+    .reveal-3 { animation-delay: 0.25s; }
+    .reveal-4 { animation-delay: 0.35s; }
+
+    /* Subtle pulse for the emergency dot */
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1);   opacity: 1; }
+      50%      { transform: scale(1.4); opacity: 0.4; }
+    }
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: currentColor;
+      animation: softPulse 2.2s ease-in-out infinite;
+    }
+
+    /* Image zoom subtle on hover for cards */
+    .img-zoom { transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1); }
+    .group:hover .img-zoom { transform: scale(1.04); }
+
+    /* Smoother transitions */
+    a, button { transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* Gradient overlays for photo readability */
+    .overlay-bottom {
+      background: linear-gradient(to top,
+        rgba(11,18,32,0.85) 0%,
+        rgba(11,18,32,0.35) 40%,
+        rgba(11,18,32,0) 70%);
+    }
+    .overlay-soft {
+      background: linear-gradient(to top,
+        rgba(11,18,32,0.55) 0%,
+        rgba(11,18,32,0.1) 50%,
+        rgba(11,18,32,0) 100%);
+    }
+  </style>
+</head>
+
+<body class="bg-paper text-ink-900 antialiased">
+
+  <!-- ================================================================
+       STICKY WRAPPER : bannière démo + top bar (restent collés en haut)
+       ================================================================ -->
+  <div class="sticky top-0 z-50">
+
+    <!-- ================================================================
+         DEMO SALES BANNER (sticky)
+         ----------------------------------------------------------------
+         Rôle : rappeler au prospect que ce site est une démo
+                et lui donner 2 points d'entrée vers toi.
+
+         Pour CUSTOMISER les liens, éditer la section CONFIG
+         dans le <script> en bas de page (ne rien changer ici).
+
+         Pour DÉSACTIVER cette bannière, supprimer ce bloc <aside>
+         ET le <script id="demo-banner-config"> en bas de page.
+         ================================================================ -->
+    <aside id="demo-banner" class="relative bg-ink-900 text-white border-b border-brand-500/40 shadow-[0_2px_8px_-2px_rgba(11,18,32,0.35)]">
+      <div class="max-w-7xl mx-auto px-4 md:px-8 h-10 md:h-11 flex items-center gap-2 md:gap-3">
+
+        <!-- Chip "DÉMO" -->
+        <span class="shrink-0 inline-flex items-center gap-1 rounded-full bg-brand-500 px-2 py-0.5 text-[10px] font-bold tracking-[0.14em] uppercase text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+          Démo
+        </span>
+
+        <!-- Message principal (tronqué si nécessaire) -->
+        <p class="truncate min-w-0 flex-1 text-[12px] md:text-sm text-slate-200 leading-none">
+          <span class="hidden sm:inline">Ce site a été généré pour </span><span class="font-semibold text-white">Vernet Ferronnerie</span><span class="hidden md:inline text-slate-400">&nbsp;— vous souhaitez le conserver&nbsp;?</span>
+        </p>
+
+        <!-- CTA primaire : Calendly -->
+        <a id="demo-banner-calendly"
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-brand-500 hover:bg-brand-600 text-white font-semibold px-2.5 md:px-3 h-7 md:h-7.5 text-[11px] md:text-xs whitespace-nowrap">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <path d="M16 2v4M8 2v4M3 10h18"/>
+          </svg>
+          <span class="hidden sm:inline">Réserver 10 min</span>
+          <span class="sm:hidden">Appel</span>
+        </a>
+
+        <!-- CTA secondaire : Email -->
+        <a id="demo-banner-mail"
+           href="#"
+           class="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-slate-600 hover:border-brand-500 hover:text-white text-slate-200 px-2.5 md:px-3 h-7 md:h-7.5 text-[11px] md:text-xs whitespace-nowrap">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path d="m3 7 9 6 9-6"/>
+          </svg>
+          <span class="hidden sm:inline">Écrivez-nous</span>
+          <span class="sm:hidden">Mail</span>
+        </a>
+      </div>
+    </aside>
+
+  <!-- ======================= TOP BAR ======================= -->
+  <header class="bg-paper/80 backdrop-blur-md border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
+      <!-- Logo mark + business name -->
+      <a href="#top" class="flex items-center gap-3">
+        <span class="relative inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white shadow-card">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.5c3.2 4 6.5 7.7 6.5 11.5a6.5 6.5 0 1 1-13 0c0-3.8 3.3-7.5 6.5-11.5z"/>
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <div class="font-semibold text-ink-900 tracking-tight">Vernet Ferronnerie</div>
+          <div class="text-[11px] text-ink-400 tracking-wider uppercase">Plombier à Capdenac-Gare</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm text-ink-500">
+        <a href="#services"   class="hover:text-ink-900">Services</a>
+        <a href="#galerie"    class="hover:text-ink-900">En images</a>
+        <a href="#zone"       class="hover:text-ink-900">Zone d'intervention</a>
+        <a href="#horaires"   class="hover:text-ink-900">Horaires</a>
+        <a href="#contact"    class="hover:text-ink-900">Contact</a>
+      </nav>
+
+      <a href="tel:+33565434796" class="btn-primary inline-flex items-center gap-2 rounded-full bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 text-sm font-medium shadow-card">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.37 1.86.72 2.74a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.34-1.33a2 2 0 0 1 2.11-.45c.88.35 1.8.59 2.74.72A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span class="hidden sm:inline">05 65 43 47 96</span>
+        <span class="sm:hidden">Appeler</span>
+      </a>
+    </div>
+  </header>
+
+  </div>
+  <!-- ================================================================
+       FIN du sticky wrapper (bannière démo + top bar)
+       ================================================================ -->
+
+  <!-- ======================= HERO ======================= -->
+  <section id="top" class="relative overflow-hidden">
+    <div class="absolute inset-0 hero-grid pointer-events-none opacity-70"></div>
+    <div class="absolute -top-40 -right-40 w-[640px] h-[640px] brand-glow pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 md:px-8 pt-14 md:pt-20 pb-16 md:pb-24">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+        <!-- Left: Content -->
+        <div class="lg:col-span-6">
+          <div class="reveal reveal-1 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-3 py-1 text-xs text-ink-500">
+            <span class="relative inline-flex h-2 w-2 text-brand-500 pulse-dot">
+              <span class="inline-flex h-2 w-2 rounded-full bg-brand-500"></span>
+            </span>
+            Intervention rapide à Capdenac-Gare et alentours
+          </div>
+
+          <h1 class="reveal reveal-2 mt-5 text-4xl md:text-6xl font-semibold tracking-tight leading-[1.05] text-ink-900">
+            Votre plombier de confiance
+            <span class="block text-brand-600">à Capdenac-Gare.</span>
+          </h1>
+
+          <p class="reveal reveal-3 mt-6 text-lg text-ink-500 max-w-[60ch] leading-relaxed">
+            Dépannage, installation, rénovation de salle de bain&nbsp;:
+            Vernet Ferronnerie intervient chez vous rapidement, avec
+            un devis clair et un travail soigné.
+          </p>
+
+          <div class="reveal reveal-4 mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-3">
+            <a href="tel:+33565434796" class="btn-primary inline-flex items-center gap-3 rounded-full bg-brand-600 hover:bg-brand-700 text-white px-6 py-3.5 font-medium shadow-card">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.37 1.86.72 2.74a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.34-1.33a2 2 0 0 1 2.11-.45c.88.35 1.8.59 2.74.72A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              Appeler 05 65 43 47 96
+            </a>
+            <a href="#services" class="btn-ghost inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white hover:border-ink-700 px-5 py-3.5 text-ink-700 font-medium">
+              Voir les services
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="reveal reveal-4 mt-10 grid grid-cols-3 max-w-md gap-6">
+            <div>
+              <div class="text-2xl font-semibold text-ink-900">24h/7j</div>
+              <div class="text-xs text-ink-400 mt-1">Disponible pour urgences</div>
+            </div>
+            <div>
+              <div class="text-2xl font-semibold text-ink-900">Devis</div>
+              <div class="text-xs text-ink-400 mt-1">Gratuit et sans engagement</div>
+            </div>
+            <div>
+              <div class="text-2xl font-semibold text-ink-900">Local</div>
+              <div class="text-xs text-ink-400 mt-1">Artisan de Capdenac-Gare</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Visual composition (main + small accent) -->
+        <div class="lg:col-span-6">
+          <div class="reveal reveal-3 relative">
+            <!-- Main photo: plumber at work -->
+            <div class="relative rounded-3xl overflow-hidden border border-slate-200 shadow-card bg-white">
+              <img
+                src="https://images.unsplash.com/photo-1676210133055-eab6ef033ce3?q=80&w=882&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt="Plombier effectuant une réparation"
+                class="w-full h-[420px] md:h-[540px] object-cover img-zoom"
+                onerror="this.onerror=null;this.src='https://images.pexels.com/photos/8486944/pexels-photo-8486944.jpeg?auto=compress&cs=tinysrgb&w=1200';"
+              />
+              <div class="absolute inset-0 overlay-soft pointer-events-none"></div>
+
+              <!-- Floating badge on image
+                   Mobile : pleine largeur en bas (la photo secondaire est cachée < md).
+                   md+    : ancré à droite (la photo secondaire occupe l'angle bas-gauche). -->
+              <div class="absolute left-5 right-5 bottom-5 md:left-auto md:max-w-[280px] rounded-2xl bg-white/80 backdrop-blur-xl border border-white/60 ring-1 ring-inset ring-slate-900/5 p-4 shadow-card">
+                <div class="flex items-start gap-3">
+                  <div class="mt-0.5 flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 text-brand-600 ring-1 ring-inset ring-brand-500/15">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6 9 17l-5-5"/>
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-ink-900 leading-tight">Artisan certifié</div>
+                    <div class="text-xs text-ink-500 leading-relaxed mt-1">
+                      Travail garanti, tarifs transparents.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Secondary photo (outils) — spillage élégant côté gutter (gauche).
+                 Désormais sans conflit avec le badge passé à droite. -->
+            <div class="hidden md:block absolute -bottom-10 -left-10 w-44 h-52 rounded-2xl overflow-hidden ring-[6px] ring-paper shadow-card">
+              <img
+                src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=600&q=80"
+                alt="Outils de plomberie"
+                class="w-full h-full object-cover"
+                onerror="this.onerror=null;this.src='https://images.pexels.com/photos/8486935/pexels-photo-8486935.jpeg?auto=compress&cs=tinysrgb&w=600';"
+              />
+            </div>
+
+            <!-- Decorative corner tag : top-right (équilibre avec photo secondaire en bas-gauche) -->
+            <div class="absolute -top-3 -right-3 rounded-full bg-ink-900 text-white text-[10px] font-semibold tracking-[0.18em] uppercase px-3 py-1.5 shadow-card ring-1 ring-inset ring-white/10">
+              Capdenac-Gare
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SERVICES ======================= -->
+  <section id="services" class="relative py-20 md:py-28 border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-end mb-12 md:mb-16">
+        <div class="lg:col-span-7">
+          <div class="eyebrow">Nos services</div>
+          <h2 class="mt-3 text-3xl md:text-5xl font-semibold tracking-tight text-ink-900 leading-[1.1]">
+            Des prestations complètes,<br class="hidden md:block" />
+            réalisées dans les règles de l'art.
+          </h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-ink-500 leading-relaxed max-w-[50ch]">
+            De la fuite la plus urgente à la rénovation complète de votre salle de bain, Vernet Ferronnerie couvre tous les besoins de plomberie chez les particuliers et les professionnels.
+          </p>
+        </div>
+      </div>
+
+      <!-- Services grid : chaque service a sa propre photo -->
+      <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+
+        <!-- Service 1 : Dépannage -->
+        <article class="group relative rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-card hover:border-brand-500/40 transition">
+          <div class="relative h-56 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=900&q=80"
+              alt="Dépannage d'urgence plomberie"
+              class="w-full h-full object-cover img-zoom"
+              onerror="this.onerror=null;this.src='https://images.pexels.com/photos/5257522/pexels-photo-5257522.jpeg?auto=compress&cs=tinysrgb&w=900';"
+            />
+            <div class="absolute inset-0 overlay-bottom"></div>
+            <div class="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur px-3 py-1 text-[11px] font-medium tracking-wider uppercase text-brand-700">
+              Urgence 24h/7j
+            </div>
+          </div>
+          <div class="p-7 md:p-8">
+            <div class="flex items-start gap-4">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2 4.09 12.97a.75.75 0 0 0 .57 1.23H11l-1 7.8 9.3-11.43a.75.75 0 0 0-.58-1.23H13V2z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-ink-900 tracking-tight">Dépannage d'urgence</h3>
+                <p class="mt-2 text-ink-500 leading-relaxed">
+                  Fuite d'eau, canalisation bouchée, chauffe-eau en panne. Intervention rapide dans la journée, 7j/7.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Service 2 : Installation -->
+        <article class="group relative rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-card hover:border-brand-500/40 transition md:translate-y-8">
+          <div class="relative h-56 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1695002817411-203c7f19dfa3?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="Installation sanitaire et robinetterie"
+              class="w-full h-full object-cover img-zoom"
+              onerror="this.onerror=null;this.src='https://images.pexels.com/photos/6585751/pexels-photo-6585751.jpeg?auto=compress&cs=tinysrgb&w=900';"
+            />
+            <div class="absolute inset-0 overlay-bottom"></div>
+          </div>
+          <div class="p-7 md:p-8">
+            <div class="flex items-start gap-4">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a4 4 0 0 1 5 5L8 23l-5-5L14.7 6.3zM19 4l1 1M21 2l1 1"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-ink-900 tracking-tight">Installation sanitaire</h3>
+                <p class="mt-2 text-ink-500 leading-relaxed">
+                  Pose de WC, lavabos, robinetterie, chauffe-eau, adoucisseurs. Matériel de qualité, pose soignée.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Service 3 : Rénovation -->
+        <article class="group relative rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-card hover:border-brand-500/40 transition">
+          <div class="relative h-56 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=900&q=80"
+              alt="Rénovation de salle de bain"
+              class="w-full h-full object-cover img-zoom"
+              onerror="this.onerror=null;this.src='https://images.pexels.com/photos/6585752/pexels-photo-6585752.jpeg?auto=compress&cs=tinysrgb&w=900';"
+            />
+            <div class="absolute inset-0 overlay-bottom"></div>
+          </div>
+          <div class="p-7 md:p-8">
+            <div class="flex items-start gap-4">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/>
+                  <path d="M3 10h18M8 4v4M16 4v4"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-ink-900 tracking-tight">Rénovation salle de bain</h3>
+                <p class="mt-2 text-ink-500 leading-relaxed">
+                  Rénovation complète ou partielle, douche à l'italienne, plomberie neuve. Devis détaillé sous 48h.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Service 4 : Détection de fuite -->
+        <article class="group relative rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-card hover:border-brand-500/40 transition md:translate-y-8">
+          <div class="relative h-56 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=80"
+              alt="Détection de fuite et diagnostic"
+              class="w-full h-full object-cover img-zoom"
+              onerror="this.onerror=null;this.src='https://images.pexels.com/photos/8486972/pexels-photo-8486972.jpeg?auto=compress&cs=tinysrgb&w=900';"
+            />
+            <div class="absolute inset-0 overlay-bottom"></div>
+          </div>
+          <div class="p-7 md:p-8">
+            <div class="flex items-start gap-4">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0z"/>
+                  <path d="M12 6v6l4 2"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-ink-900 tracking-tight">Détection de fuite</h3>
+                <p class="mt-2 text-ink-500 leading-relaxed">
+                  Recherche de fuite non destructive, diagnostic précis, réparation durable. Compatible assurance.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Inline CTA bar -->
+      <div class="mt-16 md:mt-20 rounded-2xl border border-slate-200 bg-white p-5 md:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 shadow-card">
+        <div class="flex items-center gap-4">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-50 text-brand-600 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+          </span>
+          <div>
+            <div class="font-semibold text-ink-900">Une question ? Un besoin urgent ?</div>
+            <div class="text-sm text-ink-500">Réponse immédiate, devis gratuit au téléphone.</div>
+          </div>
+        </div>
+        <a href="tel:+33565434796" class="btn-primary inline-flex items-center justify-center gap-2 rounded-full bg-ink-900 hover:bg-ink-700 text-white px-5 py-3 text-sm font-medium">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.37 1.86.72 2.74a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.34-1.33a2 2 0 0 1 2.11-.45c.88.35 1.8.59 2.74.72A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          05 65 43 47 96
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= GALERIE "EN IMAGES" ======================= -->
+  <section id="galerie" class="relative py-20 md:py-28 border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-end mb-10">
+        <div class="lg:col-span-7">
+          <div class="eyebrow">Le métier en images</div>
+          <h2 class="mt-3 text-3xl md:text-5xl font-semibold tracking-tight text-ink-900 leading-[1.1]">
+            Un savoir-faire que l'on voit.
+          </h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-ink-500 leading-relaxed max-w-[50ch]">
+            Aperçu de nos interventions&nbsp;: du dépannage minute à la rénovation complète, chaque chantier est traité avec le même niveau d'exigence.
+          </p>
+        </div>
+      </div>
+
+      <!-- Asymmetric photo collage -->
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-4 md:gap-5">
+
+        <!-- Big photo -->
+        <div class="md:col-span-4 md:row-span-2 relative rounded-3xl overflow-hidden group h-[320px] md:h-auto min-h-[420px] shadow-card">
+          <img
+            src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1400&q=80"
+            alt="Artisan plombier sur chantier"
+            class="absolute inset-0 w-full h-full object-cover img-zoom"
+            onerror="this.onerror=null;this.src='https://images.pexels.com/photos/8486971/pexels-photo-8486971.jpeg?auto=compress&cs=tinysrgb&w=1400';"
+          />
+          <div class="absolute inset-0 overlay-bottom"></div>
+          <div class="absolute left-6 bottom-6 right-6 text-white">
+            <div class="text-[11px] tracking-widest uppercase opacity-80">Sur le terrain</div>
+            <div class="mt-1 text-2xl md:text-3xl font-semibold tracking-tight">Chaque intervention, avec soin.</div>
+          </div>
+        </div>
+
+        <!-- Small photo 1 -->
+        <div class="md:col-span-2 relative rounded-3xl overflow-hidden group h-60 shadow-card">
+          <img
+            src="https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=800&q=80"
+            alt="Installation robinet moderne"
+            class="absolute inset-0 w-full h-full object-cover img-zoom"
+            onerror="this.onerror=null;this.src='https://images.pexels.com/photos/6692135/pexels-photo-6692135.jpeg?auto=compress&cs=tinysrgb&w=800';"
+          />
+          <div class="absolute inset-0 overlay-bottom"></div>
+          <div class="absolute left-5 bottom-5 text-white text-sm font-medium">Robinetterie</div>
+        </div>
+
+        <!-- Small photo 2 -->
+        <div class="md:col-span-2 relative rounded-3xl overflow-hidden group h-60 shadow-card">
+          <img
+            src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=800&q=80"
+            alt="Réparation de canalisation"
+            class="absolute inset-0 w-full h-full object-cover img-zoom"
+            onerror="this.onerror=null;this.src='https://images.pexels.com/photos/5490235/pexels-photo-5490235.jpeg?auto=compress&cs=tinysrgb&w=800';"
+          />
+          <div class="absolute inset-0 overlay-bottom"></div>
+          <div class="absolute left-5 bottom-5 text-white text-sm font-medium">Canalisations</div>
+        </div>
+
+        <!-- Small photo 3 -->
+        <div class="md:col-span-3 relative rounded-3xl overflow-hidden group h-60 shadow-card">
+          <img
+            src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80"
+            alt="Salle de bain rénovée"
+            class="absolute inset-0 w-full h-full object-cover img-zoom"
+            onerror="this.onerror=null;this.src='https://images.pexels.com/photos/3288102/pexels-photo-3288102.jpeg?auto=compress&cs=tinysrgb&w=1000';"
+          />
+          <div class="absolute inset-0 overlay-bottom"></div>
+          <div class="absolute left-5 bottom-5 text-white text-sm font-medium">Rénovation salle de bain</div>
+        </div>
+
+        <!-- Small photo 4 -->
+        <div class="md:col-span-3 relative rounded-3xl overflow-hidden group h-60 shadow-card">
+          <img
+            src="https://images.unsplash.com/photo-1714894691666-e8bb020c781c?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            alt="Chauffe-eau installé"
+            class="absolute inset-0 w-full h-full object-cover img-zoom"
+            onerror="this.onerror=null;this.src='https://images.pexels.com/photos/7464711/pexels-photo-7464711.jpeg?auto=compress&cs=tinysrgb&w=1000';"
+          />
+          <div class="absolute inset-0 overlay-bottom"></div>
+          <div class="absolute left-5 bottom-5 text-white text-sm font-medium">Chauffe-eau</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= ZONE D'INTERVENTION ======================= -->
+  <section id="zone" class="relative py-20 md:py-28 bg-ink-900 text-white overflow-hidden">
+    <!-- Background image with overlay -->
+    <div class="absolute inset-0 opacity-[0.15] pointer-events-none">
+      <img
+        src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1600&q=80"
+        alt=""
+        class="w-full h-full object-cover"
+        onerror="this.onerror=null;this.src='';"
+      />
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-5 md:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+
+        <div class="lg:col-span-5">
+          <div class="eyebrow !text-brand-100/80">Zone d'intervention</div>
+          <h2 class="mt-3 text-3xl md:text-5xl font-semibold tracking-tight leading-[1.1]">
+            Un artisan local,<br />
+            proche de chez vous.
+          </h2>
+          <p class="mt-5 text-slate-300 leading-relaxed max-w-[50ch]">
+            Basé à Capdenac-Gare, Vernet Ferronnerie intervient rapidement dans toute la zone. Un déplacement court, un tarif juste, un service de proximité.
+          </p>
+
+          <!-- Addr card -->
+          <div class="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur">
+            <div class="flex items-start gap-4">
+              <span class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-500/20 text-brand-100">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 10c0 7-8 12-8 12s-8-5-8-12a8 8 0 1 1 16 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </span>
+              <div>
+                <div class="text-xs uppercase tracking-wider text-slate-400">Adresse</div>
+                <div class="mt-1 font-medium">13 Bd Paul Ramadier</div>
+                <div class="text-slate-300">12700 Capdenac-Gare</div>
+              </div>
+            </div>
+          </div>
+
+          <a href="tel:+33565434796" class="btn-primary mt-8 inline-flex items-center gap-3 rounded-full bg-white text-ink-900 hover:bg-brand-50 px-6 py-3.5 font-medium">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.37 1.86.72 2.74a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.34-1.33a2 2 0 0 1 2.11-.45c.88.35 1.8.59 2.74.72A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            Demander un devis
+          </a>
+        </div>
+
+        <!-- Right: cities + map -->
+        <div class="lg:col-span-7">
+          <div class="rounded-3xl border border-white/10 bg-white/[0.03] p-7 md:p-9 backdrop-blur">
+            <div class="flex items-center justify-between">
+              <div class="text-sm font-medium text-slate-200">Communes desservies</div>
+              <div class="text-xs text-slate-400">Intervention sous 60 min</div>
+            </div>
+            <div id="service-areas" class="mt-5 flex flex-wrap gap-2 text-sm">
+              Intervention à Capdenac-Gare et dans un rayon de 30 km (communes limitrophes et agglomération).
+            </div>
+          </div>
+
+          <div class="mt-5 rounded-3xl overflow-hidden border border-white/10 aspect-[16/10] bg-white/5">
+            <iframe
+              src="https://maps.google.com/maps?q=13+Bd+Paul+Ramadier%2C+12700+Capdenac-Gare&t=&z=13&ie=UTF8&iwloc=&output=embed"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Zone d'intervention Vernet Ferronnerie">
+            </iframe>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= HORAIRES + CONTACT ======================= -->
+  <section id="horaires" class="relative py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-14">
+
+        <!-- Horaires (avec petite photo accent) -->
+        <div class="lg:col-span-6">
+          <div class="eyebrow">Horaires</div>
+          <h2 class="mt-3 text-3xl md:text-5xl font-semibold tracking-tight leading-[1.1] text-ink-900">
+            Ouvert toute la semaine.
+          </h2>
+          <p class="mt-4 text-ink-500 leading-relaxed max-w-[50ch]">
+            Retrouvez ci-dessous les horaires habituels de Vernet Ferronnerie. Pour les urgences en dehors de ces créneaux, contactez-nous par téléphone.
+          </p>
+
+          <!-- Hours list -->
+          <div class="mt-8 rounded-2xl border border-slate-200 bg-white shadow-card overflow-hidden">
+            <dl class="divide-y divide-slate-200">
+              <div class="flex items-center justify-between px-5 py-4">
+                <dt class="text-ink-700 font-medium">Lundi</dt>
+                <dd class="text-ink-500">8h — 18h</dd>
+              </div>
+              <div class="flex items-center justify-between px-5 py-4">
+                <dt class="text-ink-700 font-medium">Mardi</dt>
+                <dd class="text-ink-500">8h — 18h</dd>
+              </div>
+              <div class="flex items-center justify-between px-5 py-4">
+                <dt class="text-ink-700 font-medium">Mercredi</dt>
+                <dd class="text-ink-500">8h — 18h</dd>
+              </div>
+              <div class="flex items-center justify-between px-5 py-4">
+                <dt class="text-ink-700 font-medium">Jeudi</dt>
+                <dd class="text-ink-500">8h — 18h</dd>
+              </div>
+              <div class="flex items-center justify-between px-5 py-4">
+                <dt class="text-ink-700 font-medium">Vendredi</dt>
+                <dd class="text-ink-500">8h — 18h</dd>
+              </div>
+              <div class="flex items-center justify-between px-5 py-4">
+                <dt class="text-ink-700 font-medium">Samedi</dt>
+                <dd class="text-ink-500">9h — 12h</dd>
+              </div>
+              <div class="flex items-center justify-between px-5 py-4">
+                <dt class="text-ink-700 font-medium">Dimanche</dt>
+                <dd class="text-ink-500">Fermé (urgences)</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div id="contact" class="lg:col-span-6">
+          <!-- Photo banner -->
+          <div class="relative rounded-3xl overflow-hidden mb-8 shadow-card">
+            <img
+              src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1200&q=80"
+              alt="Contact plombier"
+              class="w-full h-56 object-cover"
+              onerror="this.onerror=null;this.src='https://images.pexels.com/photos/5691660/pexels-photo-5691660.jpeg?auto=compress&cs=tinysrgb&w=1200';"
+            />
+            <div class="absolute inset-0 overlay-bottom"></div>
+            <div class="absolute bottom-5 left-5 right-5 text-white">
+              <div class="text-[11px] tracking-widest uppercase opacity-80">Contact</div>
+              <div class="mt-1 text-2xl md:text-3xl font-semibold tracking-tight">Parlons de votre projet.</div>
+            </div>
+          </div>
+
+          <p class="text-ink-500 leading-relaxed max-w-[50ch]">
+            Une panne, une installation, un devis ? Le plus rapide reste l'appel — vous obtenez une réponse précise tout de suite.
+          </p>
+
+          <div class="mt-6 space-y-4">
+
+            <a href="tel:+33565434796" class="group flex items-start gap-5 rounded-2xl border border-slate-200 bg-white p-5 md:p-6 hover:border-brand-500/40 shadow-card">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.37 1.86.72 2.74a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.34-1.33a2 2 0 0 1 2.11-.45c.88.35 1.8.59 2.74.72A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs uppercase tracking-wider text-ink-400">Téléphone</div>
+                <div class="mt-1 text-xl font-semibold text-ink-900 truncate">05 65 43 47 96</div>
+                <div class="text-sm text-ink-500">Appel direct, réponse immédiate</div>
+              </div>
+              <svg class="mt-2 text-ink-400 group-hover:text-ink-900 group-hover:translate-x-1 transition" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+
+            <a href="mailto:contact@vernet-ferronnerie.fr" class="group flex items-start gap-5 rounded-2xl border border-slate-200 bg-white p-5 md:p-6 hover:border-brand-500/40 shadow-card">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2"/>
+                  <path d="m3 7 9 6 9-6"/>
+                </svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs uppercase tracking-wider text-ink-400">Email</div>
+                <div class="mt-1 text-xl font-semibold text-ink-900 truncate">contact@vernet-ferronnerie.fr</div>
+                <div class="text-sm text-ink-500">Réponse sous 24 h ouvrées</div>
+              </div>
+              <svg class="mt-2 text-ink-400 group-hover:text-ink-900 group-hover:translate-x-1 transition" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+
+            <div class="flex items-start gap-5 rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-card">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 10c0 7-8 12-8 12s-8-5-8-12a8 8 0 1 1 16 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs uppercase tracking-wider text-ink-400">Adresse</div>
+                <div class="mt-1 text-lg font-semibold text-ink-900">13 Bd Paul Ramadier</div>
+                <div class="text-sm text-ink-500">12700 Capdenac-Gare</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="border-t border-slate-200 bg-paper">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-12 md:py-16">
+      <div class="grid md:grid-cols-3 gap-10 items-start">
+
+        <div>
+          <div class="flex items-center gap-3">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.5c3.2 4 6.5 7.7 6.5 11.5a6.5 6.5 0 1 1-13 0c0-3.8 3.3-7.5 6.5-11.5z"/>
+              </svg>
+            </span>
+            <div class="font-semibold tracking-tight text-ink-900">Vernet Ferronnerie</div>
+          </div>
+          <p class="mt-4 text-sm text-ink-500 leading-relaxed max-w-[38ch]">
+            Plombier artisan à Capdenac-Gare. Dépannage, installation et rénovation pour particuliers et professionnels.
+          </p>
+        </div>
+
+        <div class="text-sm">
+          <div class="text-xs uppercase tracking-wider text-ink-400">Contact</div>
+          <ul class="mt-3 space-y-2 text-ink-700">
+            <li><a class="hover:text-brand-600" href="tel:+33565434796">05 65 43 47 96</a></li>
+            <li><a class="hover:text-brand-600" href="mailto:contact@vernet-ferronnerie.fr">contact@vernet-ferronnerie.fr</a></li>
+            <li class="text-ink-500">13 Bd Paul Ramadier, 12700 Capdenac-Gare</li>
+          </ul>
+        </div>
+
+        <div class="text-sm">
+          <div class="text-xs uppercase tracking-wider text-ink-400">Navigation</div>
+          <ul class="mt-3 space-y-2 text-ink-700">
+            <li><a class="hover:text-brand-600" href="#services">Services</a></li>
+            <li><a class="hover:text-brand-600" href="#galerie">En images</a></li>
+            <li><a class="hover:text-brand-600" href="#zone">Zone d'intervention</a></li>
+            <li><a class="hover:text-brand-600" href="#horaires">Horaires</a></li>
+            <li><a class="hover:text-brand-600" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs text-ink-400">
+        <div>© <span id="year"></span> Vernet Ferronnerie — Tous droits réservés.</div>
+        <div>Site réalisé sur-mesure pour les artisans.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tiny JS: year + service-areas pill rendering -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    (function renderServiceAreas() {
+      var el = document.getElementById('service-areas');
+      if (!el) return;
+      var raw = el.textContent.trim();
+      if (!raw || raw.indexOf('{{') === 0) return;
+      var cities = raw.split(/[,;|]/).map(function (c) { return c.trim(); }).filter(Boolean);
+      if (!cities.length) return;
+      el.innerHTML = cities.map(function (city) {
+        return '<span class="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-slate-200">'
+          + city.replace(/</g, '&lt;')
+          + '</span>';
+      }).join('');
+    })();
+  </script>
+
+  <!-- ================================================================
+       DEMO BANNER — CONFIG
+       ----------------------------------------------------------------
+       SEULE partie à modifier pour faire fonctionner la bannière :
+         - CONTACT_EMAIL → adresse email qui reçoit les 2 contacts
+                           (mail "programmer un appel 10 min" + mail "intérêt prospect")
+
+       Le reste (sujet, corps du mail, nom de l'entreprise) est
+       automatiquement rempli à partir du Vernet Ferronnerie et de l'URL
+       du site de démo, pour que tu saches toujours d'où vient le contact.
+       ================================================================ -->
+  <script id="demo-banner-config">
+    (function configureDemoBanner() {
+      // =========================================================
+      //  Adresse email qui reçoit les 2 contacts (appel + intérêt)
+      // =========================================================
+      var CONTACT_EMAIL = 'unmetierunsite@gmail.com';
+      // =========================================================
+
+      var callBtn     = document.getElementById('demo-banner-calendly');
+      var interestBtn = document.getElementById('demo-banner-mail');
+      if (!callBtn || !interestBtn) return;
+
+      // Récupère le nom de l'entreprise depuis le <title>
+      // (ex: "Dupont Plomberie — Plombier à Melun" -> "Dupont Plomberie")
+      var titleParts = document.title.split('—');
+      var businessName = (titleParts[0] || '').trim() || 'votre entreprise';
+
+      var pageUrl = window.location.href;
+
+      // Mail 1 — Programmer un appel de 10 min
+      var callSubject = 'Appel 10 min — ' + businessName;
+      var callBody = [
+        'Bonjour,',
+        '',
+        'Je viens de consulter le site de démo pour ' + businessName + '.',
+        'Lien de la maquette : ' + pageUrl,
+        '',
+        'Je souhaite programmer un appel de 10 min pour en discuter.',
+        'Mes créneaux préférés : ',
+        '',
+        'Cordialement,'
+      ].join('\n');
+      callBtn.setAttribute('href',
+        'mailto:' + CONTACT_EMAIL
+        + '?subject=' + encodeURIComponent(callSubject)
+        + '&body='    + encodeURIComponent(callBody)
+      );
+
+      // Mail 2 — Manifester l'intérêt du prospect
+      var interestSubject = 'Intéressé(e) par le site — ' + businessName;
+      var interestBody = [
+        'Bonjour,',
+        '',
+        'J\'ai reçu le site de démo pour ' + businessName + '.',
+        'Lien de la maquette : ' + pageUrl,
+        '',
+        'Je suis intéressé(e) et je souhaite en savoir plus.',
+        '',
+        'Cordialement,'
+      ].join('\n');
+      interestBtn.setAttribute('href',
+        'mailto:' + CONTACT_EMAIL
+        + '?subject=' + encodeURIComponent(interestSubject)
+        + '&body='    + encodeURIComponent(interestBody)
+      );
+    })();
+  </script>
+
+</body>
+</html>
